@@ -1,0 +1,52 @@
+Use a client-server architecture to control model railroad locomotives and switches. The client is a GUI running on Windows. The server is a Rapsberry Pi Zero with L298N motor control modules. The modules control DC locomotives and switches. 
+The client runs on a Windows 11 laptop with a touchscreen.
+The client will save its state across instantiations.
+The GUI will have a header title "Model Railroad Controller" and subtitle "Intended for N scale locomotives in DC mode."
+The client has one row of controls for each track section or switch.
+Each row is associated with a Raspberry Pi Zero server and a L298N motor controller.
+The client will have an editing function for creating, updating, and deleting a row.
+A row has an alphanumeric label.
+A row displays the name of the server under the label.
+A row that controls a track section has buttons for direction north, direction south, stop, speed up 5, and speed down 5. There is a horizontal slider for speed control.
+A row that controls a switch buttons for direct and diverge.
+The speed up and speed down buttons will have arrows.
+Buttons will have a mminimum font size of 16
+The client will sent speed 50 for speed settings above 0 and below 50.
+The Raspberry Pi Zero is identified by its network name and port number 9916.
+The L298N motor controller is identified by channel number in the range 0 to 3.
+The client sends a command to the server when the user presses a button or moves the slider.
+The commands sent by the client to the server for a track section are Northbound, Southbound, Stop, and Speed. The speed command includes an integer in the range 0 to 255.
+The commands sent by the client to the server for a switch are Direct and Diverge.
+The client will limit the rate of commands to one every 0.1 seconds.
+The server will accept the commands, modify the GPIO pins that drive the L298N motor controller, and respond with a status message.
+The client will accept the status message and change the the button or slider to reflect the new status.
+The client will clear the indication of the speed up and speed down buttons after 0.5 seconds.
+The server uses three GPIO pins to drive the L298N motor controller: normal polarity, reverse polarity, and activate.
+For a track section set to direction northbound, the normal polarity pin is 1 and the reverse polarity pin is 0.
+For a track section set to direction northbound, the normal polarity pin is 0 and the reverse polarity pin is 1.
+The activate pin for a track section is configured for PWM and a frequency of 1000 Hz. The duty cycle is the integer sent by the client with the speed command.
+For a switch set to Direct the normal polarity pin is 1, the reverse polarity pin is 0, and the activate pin is pulsed 1 for 0.5 seconds..
+For a switch set to Diverge the normal polarity pin is 0, the reverse polarity pin is 1, and the activate pin is pulsed 1 for 0.5 seconds..
+GPIO pin assignments for channel 0 are normal polarity 4, reverse polarity 5, and activate 18.
+GPIO pin assignments for channel 1 are 6, 12, and 19.
+GPIO pin assignments for channel 2 are 13, 16, and 17.
+GPIO pin assignments for channel 3 are 22, 23, and 24.
+The client saves its state and exits cleanly when the user closes the window.
+The client does not change the state of the server when it exits.
+The server sets each track section to Stop and each switch to Direct when it exits.
+Python
+PyQT
+Client-server communication using TCP/IP.
+One file for the client and one file for the server.
+Add logging
+Add comments
+Log launch time, launch duration, and memory footprint.
+Main execution guarded by if name == "main":
+A constructor that builds the UI.
+Docstrings for the file and the class.
+PEP 8 compliant; use descriptive variable names.
+Handle Application creation and teardown correctly.
+Client runs on Windows 11 laptop with a 1080p display and touchscreen.
+Server runs on a Raspberry Pi Zero 2 W
+The GUI opens when the client software is invoked. The GUI returns success when closed normally by the user.
+The server is invoked automatically at boot time. It terminates and returns success when the Raspberry Pi is shutdown.
